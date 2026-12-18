@@ -6,3 +6,7 @@ dependencies.lock
 .claude/
 .idea/
 .DS_Store
+
+# Перехваченный пакет ThinkDiag для Land Rover (222 МБ, чужой проприетарный
+# бинарник) - см. CLAUDE.md "Пакет ThinkDiag для Land Rover", не коммитить.
+thinkdiag_capture/

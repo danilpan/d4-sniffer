@@ -1,0 +1,38 @@
+VERSION ""
+
+NS_ :
+
+BS_:
+
+BU_: VECTOR__XXX
+
+BO_ 1058 TERRAIN_RESPONSE: 8 VECTOR__XXX
+ SG_ TerrainMode : 56|8@1+ (1,0) [0|255] "" VECTOR__XXX
+
+BO_ 856 TRANSFER_CASE: 8 VECTOR__XXX
+ SG_ RangeHighLow : 16|8@1+ (1,0) [0|255] "" VECTOR__XXX
+
+BO_ 533 WHEEL_SPEED: 8 VECTOR__XXX
+ SG_ WheelSpeedA : 8|8@1+ (1,0) [0|255] "" VECTOR__XXX
+ SG_ WheelSpeedB : 24|8@1+ (1,0) [0|255] "" VECTOR__XXX
+
+BO_ 853 ENGINE_RPM_BACKUP: 8 VECTOR__XXX
+ SG_ RpmRawBackup : 56|8@1+ (1,0) [0|255] "" VECTOR__XXX
+
+BO_ 1011 GEAR_SELECTOR: 8 VECTOR__XXX
+ SG_ GearSelector : 48|8@1+ (1,0) [0|255] "" VECTOR__XXX
+
+BO_ 851 GEAR_SELECTOR_DUP: 8 VECTOR__XXX
+ SG_ GearSelectorDup : 16|8@1+ (1,0) [0|255] "" VECTOR__XXX
+
+CM_ BO_ 1058 "Terrain Response - подтверждено 2026-12-02, высокая уверенность. См. CLAUDE.md -> Кандидаты сигналов.";
+CM_ BO_ 856 "Раздатка высокий/низкий ряд - подтверждено, высокая уверенность.";
+CM_ BO_ 533 "Скорость колёс (вероятно) - подтверждено сравнением поездки/стоянки, сырое значение не откалибровано в км/ч.";
+CM_ BO_ 853 "Обороты двигателя - резервный broadcast-кандидат (r=0.90 на 77 точках), с шумными выбросами. Точный источник - UDS DID 0xF40C через сервис 0x22 к ECU 0x7E0, формула (A*256+B)/4, см. CLAUDE.md -> Реверс ThinkDiag.";
+CM_ BO_ 1011 "Позиция селектора АКПП - подтверждено 2026-12-18 по меткам events.log (P/R/N/D дважды каждое, стабильный сдвиг ~6с).";
+CM_ BO_ 851 "Тот же сигнал селектора АКПП, продублированный в другом кадре (353/byte2) - значения иначе закодированы (64..67 вместо 0/1/2/4), тот же момент перехода.";
+
+VAL_ 1058 TerrainMode 96 "normal" 97 "snow" 99 "sand" 100 "mud" 107 "rocks" ;
+VAL_ 856 RangeHighLow 0 "low" 2 "high" ;
+VAL_ 1011 GearSelector 0 "P" 1 "R" 2 "N" 4 "D" ;
+VAL_ 851 GearSelectorDup 64 "P" 65 "R" 66 "N" 67 "D" ;
