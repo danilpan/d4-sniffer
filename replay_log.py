@@ -39,7 +39,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from extract_uds_dids import parse_log, reassemble_isotp, responses_by_did  # noqa: E402
 
-TERRAIN = {0x60: "normal", 0x61: "snow", 0x63: "sand", 0x64: "mud", 0x6B: "rocks"}
+TERRAIN = {0x60: "normal", 0x61: "snow", 0x63: "sand", 0x64: "mud", 0x6B: "rocks", 0x68: "rocks"}
 GEAR = {0: "P", 1: "R", 2: "N", 4: "D"}
 
 # (ID ответа, DID) -> (ключ, формула)
@@ -52,10 +52,14 @@ UDS = {
     ("7DB", 0x3B05): ("rl", lambda r: r - 200),
     ("7DB", 0x3B06): ("rr", lambda r: r - 200),   # не подтверждено
     ("7DB", 0x3302): ("steer", lambda r: (r - 7800) / 10),
-    ("7DB", 0xD11A): ("oil", lambda r: r / 10),
+    ("7DB", 0xD11A): ("g5", lambda r: r - 40),    # температура компрессора
+    ("7DB", 0x3B07): ("g6", lambda r: r),         # давление в канале (сырое)
+    ("7E9", 0x1E69): ("trans", lambda r: r - 40), # температура АКПП
+    ("7E9", 0xF405): ("coolant", lambda r: r - 40),
+    ("7E9", 0xF40C): ("rpm", lambda r: r / 4),
     ("7DB", 0xF40D): ("speed", lambda r: r),      # не подтверждено
 }
-UDS_PAIRS = [("7E0", "7E8"), ("7D3", "7DB")]
+UDS_PAIRS = [("7E0", "7E8"), ("7D3", "7DB"), ("7E1", "7E9")]
 
 
 def median3(vals):
