@@ -14,3 +14,4 @@ thinkdiag_capture/
 # Скриншоты ThinkDiag с iPhone и venv для pymobiledevice3 (см. capture_thinkdiag_iphone.sh)
 thinkdiag_shots/
 .venv-pmd3/
+__pycache__/
